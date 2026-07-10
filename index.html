@@ -1,11 +1,28 @@
-﻿<!DOCTYPE html>
+<!--
+    ZTimer
+    Copyright (C) 2026 ZTimer Contributors
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU Affero General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU Affero General Public License for more details.
+
+    You should have received a copy of the GNU Affero General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="V.png">
     <link rel="apple-touch-icon" href="V.png">
-    <title>專業魔術方塊計時器 Pro</title>
+    <title>ZTimer - 專業魔術方塊計時器</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
@@ -1034,7 +1051,7 @@
                     </div>
                     <div>
                         <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold" data-lang-key="app_title" style="color: #000000 !important; text-shadow: 0 3px 6px rgba(255,255,255,0.95), 0 4px 12px rgba(255,255,255,0.9), 0 5px 18px rgba(255,255,255,0.85), 0 6px 24px rgba(255,255,255,0.8); font-weight: 900 !important; filter: drop-shadow(0 4px 8px rgba(255,255,255,0.9));">
-                            VTimer Pro
+                            ZTimer
                         </h1>
                         <p class="text-white/70 text-xs sm:text-sm hidden sm:block" data-lang-key="app_subtitle" style="color: #000000 !important; text-shadow: 0 2px 4px rgba(255,255,255,0.95), 0 3px 8px rgba(255,255,255,0.9); font-weight: 800 !important;">專業魔術方塊計時系統</p>
                     </div>
@@ -1724,7 +1741,7 @@
                 // Translation system
                 this.translations = {
                     zh: {
-                        app_title: 'VTimer Pro',
+                        app_title: 'ZTimer',
                         app_subtitle: '專業魔術方塊計時系統',
                         cube_type_label: '魔術方塊類型:',
                         session_type_label: '練習模式:',
@@ -1856,7 +1873,7 @@
                         start_solving: '開始解題'
                     },
                     en: {
-                        app_title: 'VTimer Pro',
+                        app_title: 'ZTimer',
                         app_subtitle: 'Professional Speedcubing Timer System',
                         cube_type_label: 'Cube Type:',
                         session_type_label: 'Practice Mode:',
@@ -1988,7 +2005,7 @@
                         start_solving: 'Start Solving'
                     },
                     es: {
-                        app_title: 'VTimer Pro',
+                        app_title: 'ZTimer',
                         app_subtitle: 'Sistema Profesional de Cronómetro para Speedcubing',
                         cube_type_label: 'Tipo de Cubo:',
                         session_type_label: 'Modo de Práctica:',
@@ -2112,7 +2129,7 @@
                         overall_average: 'Promedio General'
                     },
                     fr: {
-                        app_title: 'VTimer Pro',
+                        app_title: 'ZTimer',
                         app_subtitle: 'Système Professionnel de Chronomètre pour Speedcubing',
                         cube_type_label: 'Type de Cube:',
                         session_type_label: 'Mode de Pratique:',
@@ -2236,7 +2253,7 @@
                         overall_average: 'Moyenne Générale'
                     },
                     ko: {
-                        app_title: 'VTimer Pro',
+                        app_title: 'ZTimer',
                         app_subtitle: '전문 스피드큐빙 타이머 시스템',
                         cube_type_label: '큐브 유형:',
                         session_type_label: '연습 모드:',
@@ -2360,7 +2377,7 @@
                         overall_average: '전체 평균'
                     },
                     ja: {
-                        app_title: 'VTimer Pro',
+                        app_title: 'ZTimer',
                         app_subtitle: 'プロフェッショナル・スピードキューブタイマーシステム',
                         cube_type_label: 'キューブタイプ:',
                         session_type_label: '練習モード:',
@@ -3487,7 +3504,7 @@
             }
             
             loadTimes() {
-                const saved = localStorage.getItem('vtimer_times');
+                const saved = localStorage.getItem('ztimer_times');
                 if (saved) {
                     try {
                         this.times = JSON.parse(saved);
@@ -3501,7 +3518,7 @@
             }
             
             saveTimes() {
-                localStorage.setItem('vtimer_times', JSON.stringify(this.times));
+                localStorage.setItem('ztimer_times', JSON.stringify(this.times));
             }
             
             updateStats() {
@@ -3689,7 +3706,7 @@
             }
             
             loadSettings() {
-                const saved = localStorage.getItem('vtimer_settings');
+                const saved = localStorage.getItem('ztimer_settings');
                 if (saved) {
                     try {
                         return JSON.parse(saved);
@@ -3713,7 +3730,7 @@
             }
             
             saveSettings() {
-                localStorage.setItem('vtimer_settings', JSON.stringify(this.settings));
+                localStorage.setItem('ztimer_settings', JSON.stringify(this.settings));
             }
             
             applySettings() {
@@ -4431,7 +4448,7 @@
 
                 // Clear all records and storage
                 this.times = {};
-                localStorage.removeItem('vtimer_times');
+                localStorage.removeItem('ztimer_times');
                 this.updateStats();
                 this.updateRecords();
                 this.updateCharts();

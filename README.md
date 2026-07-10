@@ -1,9 +1,9 @@
-# ⏱️ VTimer Pro
+# ⏱️ ZTimer
 
 > A professional-grade Rubik's Cube speedsolving timer — pure frontend, no backend required.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue?style=for-the-badge&logo=github)](https://YOUR_USERNAME.github.io/VtimerPro/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Website-blue?style=for-the-badge&logo=globe)](https://ztimer.zcompany.us)
+[![License](https://img.shields.io/badge/License-AGPLv3-green?style=for-the-badge)](LICENSE)
 [![HTML](https://img.shields.io/badge/Built%20With-HTML%2FJS%2FCSS-orange?style=for-the-badge&logo=html5)](index.html)
 
 ---
@@ -41,15 +41,15 @@
 
 ## 🚀 Quick Start
 
-### Option 1 — Use Online (GitHub Pages)
+### Option 1 — Use Online
 
-Just visit: **[https://YOUR_USERNAME.github.io/VtimerPro/](https://YOUR_USERNAME.github.io/VtimerPro/)**
+Just visit: **[https://ztimer.zcompany.us](https://ztimer.zcompany.us)**
 
 ### Option 2 — Run Locally
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/VtimerPro.git
-cd VtimerPro
+git clone https://github.com/YOUR_USERNAME/ZTimer.git
+cd ZTimer
 # Open index.html in your browser — no server needed!
 open index.html        # macOS
 start index.html       # Windows
@@ -70,7 +70,7 @@ xdg-open index.html    # Linux
 ## 📁 Project Structure
 
 ```
-VtimerPro/
+ZTimer/
 ├── index.html   # Entire app (single-file)
 ├── V.png        # App icon / logo
 └── README.md    # This file
@@ -83,13 +83,13 @@ VtimerPro/
 1. Fork or push this repo to GitHub
 2. Go to **Settings → Pages**
 3. Source: **Deploy from a branch** → `main` → `/ (root)`
-4. Save — your site will be live in ~1 minute at `https://YOUR_USERNAME.github.io/VtimerPro/`
+4. Save — your site will be live and you can map your custom domain (e.g. `ztimer.zcompany.us`) in the Pages settings.
 
 ---
 
 ## 📄 License
 
-MIT License — feel free to fork, modify, and share.
+AGPL-3.0 License — feel free to fork, modify, and share. See [LICENSE](LICENSE) for details.
 
 ---
 
