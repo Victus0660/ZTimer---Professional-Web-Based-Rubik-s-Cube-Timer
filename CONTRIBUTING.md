@@ -19,7 +19,7 @@ At this point, you're ready to make your changes. Feel free to ask for help; eve
 At this point, you should switch back to your master branch and make sure it's up to date with ZTimer's master branch:
 
 ```sh
-git remote add upstream https://github.com/YOUR_USERNAME/ZTimer.git
+git remote add upstream https://github.com/Victus0660/ZTimer.git
 git checkout master
 git pull upstream master
 ```

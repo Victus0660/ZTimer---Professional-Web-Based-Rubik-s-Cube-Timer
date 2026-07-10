@@ -48,7 +48,7 @@ Just visit: **[https://ztimer.zcompany.us](https://ztimer.zcompany.us)**
 ### Option 2 — Run Locally
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ZTimer.git
+git clone https://github.com/Victus0660/ZTimer.git
 cd ZTimer
 # Open index.html in your browser — no server needed!
 open index.html        # macOS
@@ -71,9 +71,20 @@ xdg-open index.html    # Linux
 
 ```
 ZTimer/
-├── index.html   # Entire app (single-file)
-├── V.png        # App icon / logo
-└── README.md    # This file
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   └── feature_request.md
+│   └── PULL_REQUEST_TEMPLATE.md
+├── index.html        # Entire app (single-file)
+├── V.png             # App icon / logo
+├── sitemap.xml       # SEO sitemap
+├── robots.txt        # Crawler directives
+├── CONTRIBUTING.md   # Contribution guidelines
+├── SECURITY.md       # Security policy
+├── CHANGELOG.md      # Release changelog
+├── LICENSE           # AGPL-3.0
+└── README.md         # This file
 ```
 
 ---
