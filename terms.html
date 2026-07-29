@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="V.png">
+    <link rel="apple-touch-icon" href="V.png">
+    <title data-lang-key="terms_header_subtitle">服務條款 - ZTimer 魔術方塊計時器</title>
+    <meta name="description" content="ZTimer 服務條款與使用規範說明。開源軟體授權與條款詳情。">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://ztimer.zcompany.us/terms.html">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="i18n.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 15%, #fad0c4 30%, #ffd1ff 45%, #ffb7d5 60%, #c2e9fb 75%, #a8edea 90%, #ff9a9e 100%);
+            background-size: 400% 400%;
+            animation: ultraBreathingGradient 80s ease-in-out infinite;
+            min-height: 100vh;
+        }
+        @keyframes ultraBreathingGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(30px) saturate(200%);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        .glass-morphism-dark {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+    <!-- Header -->
+    <header class="glass-morphism shadow-2xl relative z-50 sticky top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+            <div class="flex flex-col gap-3">
+                <!-- Top Row: Logo & Language Selector -->
+                <div class="flex items-center justify-between gap-4">
+                    <a href="index.html" class="flex items-center space-x-3 shrink-0">
+                        <img src="V.png" alt="ZTimer Logo" class="w-8 h-8 sm:w-10 sm:h-10">
+                        <div>
+                            <h1 class="text-xl sm:text-2xl font-black text-slate-900" data-lang-key="app_title">ZTimer</h1>
+                            <p class="text-xs font-bold text-slate-700 hidden sm:block" data-lang-key="terms_header_subtitle">服務條款</p>
+                        </div>
+                    </a>
+                    <div class="relative shrink-0">
+                        <button id="languageBtn" class="advanced-button p-2 sm:p-3 glass-morphism-dark rounded-xl transition-all flex items-center space-x-2">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+                            </svg>
+                            <span id="currentLangFlag" class="text-sm sm:text-base">🇹🇼</span>
+                            <svg class="w-3 h-3 sm:w-4 sm:h-4 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div id="languageDropdown" class="absolute right-0 top-full mt-2 w-48 glass-morphism-dark rounded-xl shadow-2xl border border-white/20 overflow-hidden z-[99999] hidden">
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="zh">
+                                <span class="text-base">🇹🇼</span>
+                                <span class="text-sm font-bold text-slate-900">中文</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="en">
+                                <span class="text-base">🇺🇸</span>
+                                <span class="text-sm font-bold text-slate-900">English</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="es">
+                                <span class="text-base">🇪🇸</span>
+                                <span class="text-sm font-bold text-slate-900">Español</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="fr">
+                                <span class="text-base">🇫🇷</span>
+                                <span class="text-sm font-bold text-slate-900">Français</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="ko">
+                                <span class="text-base">🇰🇷</span>
+                                <span class="text-sm font-bold text-slate-900">한국어</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3" data-lang="ja">
+                                <span class="text-base">🇯🇵</span>
+                                <span class="text-sm font-bold text-slate-900">日本語</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Navigation Pills -->
+                <nav class="flex items-center space-x-1.5 sm:space-x-3 overflow-x-auto scrollbar-hide pt-2.5 border-t border-white/20">
+                    <a href="index.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_timer">計時器</a>
+                    <a href="guide.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_guide">使用指南</a>
+                    <a href="algorithms.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_algorithms">公式庫</a>
+                    <a href="stats.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_stats">統計分析</a>
+                    <a href="about.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_about">關於</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 py-8 flex-1 space-y-6">
+        <section class="glass-morphism rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/80 space-y-4">
+            <h2 class="text-3xl font-black text-slate-900 border-b-2 border-slate-900/10 pb-3" data-lang-key="terms_title">📜 服務條款 (Terms of Service)</h2>
+            <p class="text-slate-800 font-semibold leading-relaxed" data-lang-key="terms_intro">
+                歡迎使用 ZTimer！在使用本網站之前，請先閱讀以下條款與聲明：
+            </p>
+
+            <h3 class="text-xl font-bold text-slate-900 mt-4" data-lang-key="terms_s1_title">1. 免責聲明</h3>
+            <p class="text-slate-800 font-medium" data-lang-key="terms_s1_desc">
+                本軟體以「現狀 (As-Is)」提供，不提供任何形式之明示或暗示擔保。開發團隊不對因使用本計時器所衍生之資料遺失或相關損失承擔責任。
+            </p>
+
+            <h3 class="text-xl font-bold text-slate-900 mt-4" data-lang-key="terms_s2_title">2. 開源許可與版權</h3>
+            <p class="text-slate-800 font-medium" data-lang-key="terms_s2_desc">
+                ZTimer 為符合 GNU AGPLv3 授權之自由軟體。您可以自由使用、修改與散布本專案，惟須遵守 AGPLv3 授權條款之相應條文。
+            </p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-morphism border-t border-white/40 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-4">
+            <div class="flex justify-center space-x-6 text-sm font-bold text-slate-900 flex-wrap gap-y-2">
+                <a href="index.html" class="hover:underline" data-lang-key="nav_timer">主計時器</a>
+                <a href="guide.html" class="hover:underline" data-lang-key="nav_guide">使用指南</a>
+                <a href="algorithms.html" class="hover:underline" data-lang-key="nav_algorithms">公式庫</a>
+                <a href="stats.html" class="hover:underline" data-lang-key="nav_stats">統計分析</a>
+                <a href="about.html" class="hover:underline" data-lang-key="nav_about">關於 ZTimer</a>
+                <a href="privacy.html" class="hover:underline" data-lang-key="nav_privacy">隱私權政策</a>
+                <a href="terms.html" class="hover:underline" data-lang-key="nav_terms">服務條款</a>
+            </div>
+            <p class="text-xs text-slate-700 font-semibold" data-lang-key="footer_copyright">© 2026 ZTimer Contributors. Open Source under GNU AGPLv3.</p>
+        </div>
+    </footer>
+</body>
+</html>

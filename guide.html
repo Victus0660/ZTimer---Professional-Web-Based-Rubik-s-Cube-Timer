@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="V.png">
+    <link rel="apple-touch-icon" href="V.png">
+    <title data-lang-key="guide_header_subtitle">使用指南與教學 - ZTimer 專業魔術方塊計時器</title>
+    <meta name="description" content="ZTimer 魔術方塊計時器完整使用指南與比賽教學。學習 WCA 15 秒觀察規則、空白鍵操作、打亂公式閱讀、Session 記錄與 Speedcubing 練習技巧。">
+    <meta name="keywords" content="魔術方塊計時器教學, WCA觀察規則, 魔術方塊打亂, speedcubing guide, ZTimer tutorial">
+    <meta name="author" content="ZTimer Contributors">
+    <link rel="canonical" href="https://ztimer.zcompany.us/guide.html">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ztimer.zcompany.us/guide.html">
+    <meta property="og:title" content="使用指南與教學 - ZTimer 專業魔術方塊計時器">
+    <meta property="og:description" content="深入了解 ZTimer 計時器功能、WCA 比賽觀察機制與 Speedcubing 練習方法。">
+    <meta property="og:image" content="https://ztimer.zcompany.us/V.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="ZTimer 使用指南與教學">
+    <meta name="twitter:description" content="深入了解 ZTimer 計時器功能、WCA 比賽觀察機制與 Speedcubing 練習方法。">
+    <meta name="twitter:image" content="https://ztimer.zcompany.us/V.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="i18n.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 15%, #fad0c4 30%, #ffd1ff 45%, #ffb7d5 60%, #c2e9fb 75%, #a8edea 90%, #ff9a9e 100%);
+            background-size: 400% 400%;
+            animation: ultraBreathingGradient 80s ease-in-out infinite;
+            min-height: 100vh;
+        }
+        @keyframes ultraBreathingGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(30px) saturate(200%);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        .glass-morphism-dark {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+    <!-- Navigation Header -->
+    <header class="glass-morphism shadow-2xl relative z-50 sticky top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+            <div class="flex flex-col gap-3">
+                <!-- Top Row: Logo & Language Selector -->
+                <div class="flex items-center justify-between gap-4">
+                    <a href="index.html" class="flex items-center space-x-3 shrink-0">
+                        <img src="V.png" alt="ZTimer Logo" class="w-8 h-8 sm:w-10 sm:h-10">
+                        <div>
+                            <h1 class="text-xl sm:text-2xl font-black text-slate-900" data-lang-key="app_title">ZTimer</h1>
+                            <p class="text-xs font-bold text-slate-700 hidden sm:block" data-lang-key="guide_header_subtitle">使用指南與教學</p>
+                        </div>
+                    </a>
+                    <div class="relative shrink-0">
+                        <button id="languageBtn" class="advanced-button p-2 sm:p-3 glass-morphism-dark rounded-xl transition-all flex items-center space-x-2">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+                            </svg>
+                            <span id="currentLangFlag" class="text-sm sm:text-base">🇹🇼</span>
+                            <svg class="w-3 h-3 sm:w-4 sm:h-4 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div id="languageDropdown" class="absolute right-0 top-full mt-2 w-48 glass-morphism-dark rounded-xl shadow-2xl border border-white/20 overflow-hidden z-[99999] hidden">
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="zh">
+                                <span class="text-base">🇹🇼</span>
+                                <span class="text-sm font-bold text-slate-900">中文</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="en">
+                                <span class="text-base">🇺🇸</span>
+                                <span class="text-sm font-bold text-slate-900">English</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="es">
+                                <span class="text-base">🇪🇸</span>
+                                <span class="text-sm font-bold text-slate-900">Español</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="fr">
+                                <span class="text-base">🇫🇷</span>
+                                <span class="text-sm font-bold text-slate-900">Français</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="ko">
+                                <span class="text-base">🇰🇷</span>
+                                <span class="text-sm font-bold text-slate-900">한국어</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3" data-lang="ja">
+                                <span class="text-base">🇯🇵</span>
+                                <span class="text-sm font-bold text-slate-900">日本語</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Navigation Pills -->
+                <nav class="flex items-center space-x-1.5 sm:space-x-3 overflow-x-auto scrollbar-hide pt-2.5 border-t border-white/20">
+                    <a href="index.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_timer">計時器</a>
+                    <a href="guide.html" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-extrabold text-xs sm:text-sm whitespace-nowrap shadow-md" data-lang-key="nav_guide">使用指南</a>
+                    <a href="algorithms.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_algorithms">公式庫</a>
+                    <a href="stats.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_stats">統計分析</a>
+                    <a href="about.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_about">關於</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 py-8 flex-1 space-y-8">
+        <section class="glass-morphism rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/80">
+            <h2 class="text-3xl font-black text-slate-900 mb-4 border-b-2 border-slate-900/10 pb-3" data-lang-key="guide_hero_title">🚀 ZTimer 快速上手與計時操作</h2>
+            <p class="text-slate-800 text-lg leading-relaxed mb-6 font-semibold" data-lang-key="guide_hero_desc">
+                ZTimer 是專為魔術方塊玩家（Speedcubers）打造的專業網頁計時器。不論您是在電腦前使用鍵盤，或是使用手機平板操作，都可以享有零延遲的計時體驗。
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
+                <div class="bg-white/90 p-5 rounded-2xl border border-slate-200 shadow-md">
+                    <div class="w-10 h-10 bg-blue-500 text-white rounded-xl font-black flex items-center justify-center mb-3 text-lg">1</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2" data-lang-key="guide_step1_title">1. 準備與長按</h3>
+                    <p class="text-slate-700 text-sm font-medium" data-lang-key="guide_step1_text">在鍵盤上按住 <kbd class="px-2 py-1 bg-slate-200 rounded font-mono font-bold text-slate-900">空白鍵 (Space)</kbd> 或在行動裝置上長按螢幕。計時器顯示會變為綠色。</p>
+                </div>
+                <div class="bg-white/90 p-5 rounded-2xl border border-slate-200 shadow-md">
+                    <div class="w-10 h-10 bg-emerald-500 text-white rounded-xl font-black flex items-center justify-center mb-3 text-lg">2</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2" data-lang-key="guide_step2_title">2. 放開開始計時</h3>
+                    <p class="text-slate-700 text-sm font-medium" data-lang-key="guide_step2_text">當計時器提示 Ready 綠燈亮起時，放開按鍵即刻啟動毫秒級精確計時。</p>
+                </div>
+                <div class="bg-white/90 p-5 rounded-2xl border border-slate-200 shadow-md">
+                    <div class="w-10 h-10 bg-purple-500 text-white rounded-xl font-black flex items-center justify-center mb-3 text-lg">3</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2" data-lang-key="guide_step3_title">3. 完成與停止</h3>
+                    <p class="text-slate-700 text-sm font-medium" data-lang-key="guide_step3_text">解完魔術方塊後，迅速輕觸任何按鍵或螢幕即可停止計時並自動儲存成績與計算統計。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WCA Inspection Rules -->
+        <section class="glass-morphism rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/80">
+            <h2 class="text-3xl font-black text-slate-900 mb-4 border-b-2 border-slate-900/10 pb-3" data-lang-key="wca_rules_title">🏆 WCA 15 秒觀察時間規則說明</h2>
+            <p class="text-slate-800 text-base leading-relaxed mb-4 font-semibold" data-lang-key="wca_rules_desc">
+                根據世界魔術方塊協會（WCA）官方競賽規則，選手在正式啟動計時器前有最多 15 秒的觀察時間（Inspection Time）。ZTimer 完整支援此項比賽模式：
+            </p>
+            <ul class="space-y-3 text-slate-800 font-medium">
+                <li class="flex items-start">
+                    <span class="inline-block px-2 py-1 bg-amber-500 text-white text-xs font-bold rounded mr-3 mt-1" data-lang-key="wca_rule_1_badge">8 秒 / 12 秒警示</span>
+                    <span data-lang-key="wca_rule_1_text">WCA 模式下，裁判（計時器）會在 8 秒及 12 秒發出提示音與視覺警示，提醒選手儘速開始。</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="inline-block px-2 py-1 bg-red-500 text-white text-xs font-bold rounded mr-3 mt-1" data-lang-key="wca_rule_2_badge">+2 罰時</span>
+                    <span data-lang-key="wca_rule_2_text">觀察時間超過 15 秒但在 17 秒內啟動計時者，最終成績須加上 2 秒罰時（+2）。</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="inline-block px-2 py-1 bg-slate-900 text-white text-xs font-bold rounded mr-3 mt-1" data-lang-key="wca_rule_3_badge">DNF 未完成</span>
+                    <span data-lang-key="wca_rule_3_text">觀察時間超過 17 秒仍未啟動計時者，該次成績視為無效（Did Not Finish, DNF）。</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Scramble & Events -->
+        <section class="glass-morphism rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/80">
+            <h2 class="text-3xl font-black text-slate-900 mb-4 border-b-2 border-slate-900/10 pb-3" data-lang-key="events_scrambles_title">🧩 支援項目與官方打亂公式（Scrambles）</h2>
+            <p class="text-slate-800 text-base leading-relaxed mb-4 font-semibold" data-lang-key="events_scrambles_desc">
+                ZTimer 支援 13 種 WCA 官方比賽項目與多種主題配色，所有打亂均採用標準隨機狀態演算法：
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                <div class="bg-white/90 p-3 rounded-xl border border-slate-200 font-bold text-slate-900">3×3×3</div>
+                <div class="bg-white/90 p-3 rounded-xl border border-slate-200 font-bold text-slate-900">2×2×2</div>
+                <div class="bg-white/90 p-3 rounded-xl border border-slate-200 font-bold text-slate-900">4×4×4</div>
+                <div class="bg-white/90 p-3 rounded-xl border border-slate-200 font-bold text-slate-900">5×5×5</div>
+                <div class="bg-white/90 p-3 rounded-xl border border-slate-200 font-bold text-slate-900">6×6×6</div>
+                <div class="bg-white/90 p-3 rounded-xl border border-slate-200 font-bold text-slate-900">7×7×7</div>
+                <div class="bg-white/90 p-3 rounded-xl border border-slate-200 font-bold text-slate-900">3×3×3 OH</div>
+                <div class="bg-white/90 p-3 rounded-xl border border-slate-200 font-bold text-slate-900">3×3×3 BLD</div>
+                <div class="bg-white/90 p-3 rounded-xl border border-slate-200 font-bold text-slate-900">Pyraminx</div>
+                <div class="bg-white/90 p-3 rounded-xl border border-slate-200 font-bold text-slate-900">Megaminx</div>
+                <div class="bg-white/90 p-3 rounded-xl border border-slate-200 font-bold text-slate-900">Skewb</div>
+                <div class="bg-white/90 p-3 rounded-xl border border-slate-200 font-bold text-slate-900">Square-1</div>
+            </div>
+        </section>
+
+        <!-- Frequently Asked Questions -->
+        <section class="glass-morphism rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/80">
+            <h2 class="text-3xl font-black text-slate-900 mb-6 border-b-2 border-slate-900/10 pb-3" data-lang-key="faq_title">❓ 常見問題 FAQ</h2>
+            <div class="space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-1" data-lang-key="faq_q1">Q: 我的成績資料儲存在哪裡？會不會遺失？</h3>
+                    <p class="text-slate-800 font-medium" data-lang-key="faq_a1">A: ZTimer 採用 100% 本地儲存（HTML5 LocalStorage），您的所有成績紀錄都只保留在您的瀏覽器中，不會上傳任何個人隱私至雲端伺服器。</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-1" data-lang-key="faq_q2">Q: 如何在 ZTimer 查看平均成績與趨勢圖表？</h3>
+                    <p class="text-slate-800 font-medium" data-lang-key="faq_a2">A: 您可以點擊主介面左側導航欄的「統計」、「紀錄」或「圖表」分頁，系統會即時顯示 Ao5、Ao12、Ao50、Ao100 以及歷史最佳成績分佈。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-morphism border-t border-white/40 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-4">
+            <div class="flex justify-center space-x-6 text-sm font-bold text-slate-900 flex-wrap gap-y-2">
+                <a href="index.html" class="hover:underline" data-lang-key="nav_timer">主計時器</a>
+                <a href="guide.html" class="hover:underline" data-lang-key="nav_guide">使用指南</a>
+                <a href="algorithms.html" class="hover:underline" data-lang-key="nav_algorithms">公式庫</a>
+                <a href="stats.html" class="hover:underline" data-lang-key="nav_stats">統計分析</a>
+                <a href="about.html" class="hover:underline" data-lang-key="nav_about">關於 ZTimer</a>
+                <a href="privacy.html" class="hover:underline" data-lang-key="nav_privacy">隱私權政策</a>
+                <a href="terms.html" class="hover:underline" data-lang-key="nav_terms">服務條款</a>
+            </div>
+            <p class="text-xs text-slate-700 font-semibold" data-lang-key="footer_copyright">© 2026 ZTimer Contributors. Open Source under GNU AGPLv3. World Cube Association (WCA) compliant standards.</p>
+        </div>
+    </footer>
+</body>
+</html>

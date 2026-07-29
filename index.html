@@ -41,7 +41,26 @@
     <meta name="twitter:description" content="A professional-grade, open-source Rubik's Cube speedsolving timer with WCA inspection, scramble generation, statistics, and more.">
     <meta name="twitter:image" content="https://ztimer.zcompany.us/V.png">
 
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "ZTimer",
+      "url": "https://ztimer.zcompany.us/",
+      "description": "Professional-grade, open-source Rubik's Cube speedsolving timer featuring WCA inspection, random-state scramble generation, performance statistics, and multi-language support.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="i18n.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
         
@@ -992,134 +1011,146 @@
 <body class="min-h-screen">
     <!-- Header -->
     <header class="glass-morphism shadow-2xl relative z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-2 sm:space-x-4">
-                    <div class="w-8 h-8 sm:w-12 sm:h-12 relative">
-                        <div class="rubiks-cube">
-                            <div class="cube">
-                                <div class="face front">
-                                    <div class="sticker" style="background: #ff6b6b;"></div>
-                                    <div class="sticker" style="background: #4ecdc4;"></div>
-                                    <div class="sticker" style="background: #45b7d1;"></div>
-                                    <div class="sticker" style="background: #96ceb4;"></div>
-                                    <div class="sticker" style="background: #ffeaa7;"></div>
-                                    <div class="sticker" style="background: #dda0dd;"></div>
-                                    <div class="sticker" style="background: #98d8c8;"></div>
-                                    <div class="sticker" style="background: #f7dc6f;"></div>
-                                    <div class="sticker" style="background: #bb8fce;"></div>
-                                </div>
-                                <div class="face back">
-                                    <div class="sticker" style="background: #ff9ff3;"></div>
-                                    <div class="sticker" style="background: #54a0ff;"></div>
-                                    <div class="sticker" style="background: #5f27cd;"></div>
-                                    <div class="sticker" style="background: #00d2d3;"></div>
-                                    <div class="sticker" style="background: #ff9f43;"></div>
-                                    <div class="sticker" style="background: #ee5a24;"></div>
-                                    <div class="sticker" style="background: #009432;"></div>
-                                    <div class="sticker" style="background: #0652dd;"></div>
-                                    <div class="sticker" style="background: #9c88ff;"></div>
-                                </div>
-                                <div class="face right">
-                                    <div class="sticker" style="background: #feca57;"></div>
-                                    <div class="sticker" style="background: #48dbfb;"></div>
-                                    <div class="sticker" style="background: #ff6348;"></div>
-                                    <div class="sticker" style="background: #ff9ff3;"></div>
-                                    <div class="sticker" style="background: #54a0ff;"></div>
-                                    <div class="sticker" style="background: #5f27cd;"></div>
-                                    <div class="sticker" style="background: #00d2d3;"></div>
-                                    <div class="sticker" style="background: #ff9f43;"></div>
-                                    <div class="sticker" style="background: #ee5a24;"></div>
-                                </div>
-                                <div class="face left">
-                                    <div class="sticker" style="background: #0abde3;"></div>
-                                    <div class="sticker" style="background: #006ba6;"></div>
-                                    <div class="sticker" style="background: #f8b500;"></div>
-                                    <div class="sticker" style="background: #78e08f;"></div>
-                                    <div class="sticker" style="background: #e55039;"></div>
-                                    <div class="sticker" style="background: #3c6382;"></div>
-                                    <div class="sticker" style="background: #f53b57;"></div>
-                                    <div class="sticker" style="background: #3d9970;"></div>
-                                    <div class="sticker" style="background: #f39c12;"></div>
-                                </div>
-                                <div class="face top">
-                                    <div class="sticker" style="background: #00cec9;"></div>
-                                    <div class="sticker" style="background: #6c5ce7;"></div>
-                                    <div class="sticker" style="background: #a29bfe;"></div>
-                                    <div class="sticker" style="background: #fd79a8;"></div>
-                                    <div class="sticker" style="background: #fdcb6e;"></div>
-                                    <div class="sticker" style="background: #e17055;"></div>
-                                    <div class="sticker" style="background: #81ecec;"></div>
-                                    <div class="sticker" style="background: #74b9ff;"></div>
-                                    <div class="sticker" style="background: #55a3ff;"></div>
-                                </div>
-                                <div class="face bottom">
-                                    <div class="sticker" style="background: #00b894;"></div>
-                                    <div class="sticker" style="background: #e84393;"></div>
-                                    <div class="sticker" style="background: #0984e3;"></div>
-                                    <div class="sticker" style="background: #badc58;"></div>
-                                    <div class="sticker" style="background: #f0932b;"></div>
-                                    <div class="sticker" style="background: #eb4d4b;"></div>
-                                    <div class="sticker" style="background: #6ab04c;"></div>
-                                    <div class="sticker" style="background: #130f40;"></div>
-                                    <div class="sticker" style="background: #535c68;"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+            <div class="flex flex-col gap-3">
+                <!-- Top Row: Logo & Controls -->
+                <div class="flex items-center justify-between gap-4">
+                    <a href="index.html" class="flex items-center space-x-2 sm:space-x-4 shrink-0">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 relative">
+                            <div class="rubiks-cube">
+                                <div class="cube">
+                                    <div class="face front">
+                                        <div class="sticker" style="background: #ff6b6b;"></div>
+                                        <div class="sticker" style="background: #4ecdc4;"></div>
+                                        <div class="sticker" style="background: #45b7d1;"></div>
+                                        <div class="sticker" style="background: #96ceb4;"></div>
+                                        <div class="sticker" style="background: #ffeaa7;"></div>
+                                        <div class="sticker" style="background: #dda0dd;"></div>
+                                        <div class="sticker" style="background: #98d8c8;"></div>
+                                        <div class="sticker" style="background: #f7dc6f;"></div>
+                                        <div class="sticker" style="background: #bb8fce;"></div>
+                                    </div>
+                                    <div class="face back">
+                                        <div class="sticker" style="background: #ff9ff3;"></div>
+                                        <div class="sticker" style="background: #54a0ff;"></div>
+                                        <div class="sticker" style="background: #5f27cd;"></div>
+                                        <div class="sticker" style="background: #00d2d3;"></div>
+                                        <div class="sticker" style="background: #ff9f43;"></div>
+                                        <div class="sticker" style="background: #ee5a24;"></div>
+                                        <div class="sticker" style="background: #009432;"></div>
+                                        <div class="sticker" style="background: #0652dd;"></div>
+                                        <div class="sticker" style="background: #9c88ff;"></div>
+                                    </div>
+                                    <div class="face right">
+                                        <div class="sticker" style="background: #feca57;"></div>
+                                        <div class="sticker" style="background: #48dbfb;"></div>
+                                        <div class="sticker" style="background: #ff6348;"></div>
+                                        <div class="sticker" style="background: #ff9ff3;"></div>
+                                        <div class="sticker" style="background: #54a0ff;"></div>
+                                        <div class="sticker" style="background: #5f27cd;"></div>
+                                        <div class="sticker" style="background: #00d2d3;"></div>
+                                        <div class="sticker" style="background: #ff9f43;"></div>
+                                        <div class="sticker" style="background: #ee5a24;"></div>
+                                    </div>
+                                    <div class="face left">
+                                        <div class="sticker" style="background: #0abde3;"></div>
+                                        <div class="sticker" style="background: #006ba6;"></div>
+                                        <div class="sticker" style="background: #f8b500;"></div>
+                                        <div class="sticker" style="background: #78e08f;"></div>
+                                        <div class="sticker" style="background: #e55039;"></div>
+                                        <div class="sticker" style="background: #3c6382;"></div>
+                                        <div class="sticker" style="background: #f53b57;"></div>
+                                        <div class="sticker" style="background: #3d9970;"></div>
+                                        <div class="sticker" style="background: #f39c12;"></div>
+                                    </div>
+                                    <div class="face top">
+                                        <div class="sticker" style="background: #00cec9;"></div>
+                                        <div class="sticker" style="background: #6c5ce7;"></div>
+                                        <div class="sticker" style="background: #a29bfe;"></div>
+                                        <div class="sticker" style="background: #fd79a8;"></div>
+                                        <div class="sticker" style="background: #fdcb6e;"></div>
+                                        <div class="sticker" style="background: #e17055;"></div>
+                                        <div class="sticker" style="background: #81ecec;"></div>
+                                        <div class="sticker" style="background: #74b9ff;"></div>
+                                        <div class="sticker" style="background: #55a3ff;"></div>
+                                    </div>
+                                    <div class="face bottom">
+                                        <div class="sticker" style="background: #00b894;"></div>
+                                        <div class="sticker" style="background: #e84393;"></div>
+                                        <div class="sticker" style="background: #0984e3;"></div>
+                                        <div class="sticker" style="background: #badc58;"></div>
+                                        <div class="sticker" style="background: #f0932b;"></div>
+                                        <div class="sticker" style="background: #eb4d4b;"></div>
+                                        <div class="sticker" style="background: #6ab04c;"></div>
+                                        <div class="sticker" style="background: #130f40;"></div>
+                                        <div class="sticker" style="background: #535c68;"></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div>
-                        <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold" data-lang-key="app_title" style="color: #000000 !important; text-shadow: 0 3px 6px rgba(255,255,255,0.95), 0 4px 12px rgba(255,255,255,0.9), 0 5px 18px rgba(255,255,255,0.85), 0 6px 24px rgba(255,255,255,0.8); font-weight: 900 !important; filter: drop-shadow(0 4px 8px rgba(255,255,255,0.9));">
-                            ZTimer
-                        </h1>
-                        <p class="text-white/70 text-xs sm:text-sm hidden sm:block" data-lang-key="app_subtitle" style="color: #000000 !important; text-shadow: 0 2px 4px rgba(255,255,255,0.95), 0 3px 8px rgba(255,255,255,0.9); font-weight: 800 !important;">專業魔術方塊計時系統</p>
-                    </div>
-                </div>
-                <div class="flex items-center space-x-2 sm:space-x-4">
-                    <!-- Language Selector -->
-                    <div class="relative">
-                        <button id="languageBtn" class="advanced-button p-2 sm:p-3 glass-morphism-dark rounded-xl transition-all flex items-center space-x-2">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
-                            </svg>
-                            <span id="currentLangFlag" class="text-sm sm:text-base">🇹🇼</span>
-                            <svg class="w-3 h-3 sm:w-4 sm:h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        <div>
+                            <h1 class="text-xl sm:text-2xl font-bold" data-lang-key="app_title" style="color: #000000 !important; text-shadow: 0 3px 6px rgba(255,255,255,0.95), 0 4px 12px rgba(255,255,255,0.9); font-weight: 900 !important;">
+                                ZTimer
+                            </h1>
+                            <p class="text-slate-800 text-xs font-bold hidden sm:block" data-lang-key="app_subtitle">專業魔術方塊計時系統</p>
+                        </div>
+                    </a>
+                    <div class="flex items-center space-x-2 sm:space-x-4 shrink-0">
+                        <!-- Language Selector -->
+                        <div class="relative">
+                            <button id="languageBtn" class="advanced-button p-2 sm:p-3 glass-morphism-dark rounded-xl transition-all flex items-center space-x-2">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+                                </svg>
+                                <span id="currentLangFlag" class="text-sm sm:text-base">🇹🇼</span>
+                                <svg class="w-3 h-3 sm:w-4 sm:h-4 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div id="languageDropdown" class="absolute right-0 top-full mt-2 w-48 glass-morphism-dark rounded-xl shadow-2xl border border-white/20 overflow-hidden z-[99999] hidden">
+                                <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="zh">
+                                    <span class="text-base">🇹🇼</span>
+                                    <span class="text-sm font-bold text-gray-900" style="color: #0f172a !important; font-weight: 800;">中文</span>
+                                </button>
+                                <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="en">
+                                    <span class="text-base">🇺🇸</span>
+                                    <span class="text-sm font-bold text-gray-900" style="color: #0f172a !important; font-weight: 800;">English</span>
+                                </button>
+                                <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="es">
+                                    <span class="text-base">🇪🇸</span>
+                                    <span class="text-sm font-bold text-gray-900" style="color: #0f172a !important; font-weight: 800;">Español</span>
+                                </button>
+                                <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="fr">
+                                    <span class="text-base">🇫🇷</span>
+                                    <span class="text-sm font-bold text-gray-900" style="color: #0f172a !important; font-weight: 800;">Français</span>
+                                </button>
+                                <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="ko">
+                                    <span class="text-base">🇰🇷</span>
+                                    <span class="text-sm font-bold text-gray-900" style="color: #0f172a !important; font-weight: 800;">한국어</span>
+                                </button>
+                                <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3" data-lang="ja">
+                                    <span class="text-base">🇯🇵</span>
+                                    <span class="text-sm font-bold text-gray-900" style="color: #0f172a !important; font-weight: 800;">日本語</span>
+                                </button>
+                            </div>
+                        </div>
+                        <button id="settingsBtn" class="advanced-button p-2 sm:p-3 glass-morphism-dark rounded-xl transition-all">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                             </svg>
                         </button>
-                        <div id="languageDropdown" class="absolute right-0 top-full mt-2 w-48 glass-morphism-dark rounded-xl shadow-2xl border border-white/20 overflow-hidden z-[99999] hidden">
-                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="zh">
-                                <span class="text-base">🇹🇼</span>
-                                <span class="text-sm font-bold text-gray-900" style="color: #0f172a !important; text-shadow: 0 1px 3px rgba(255,255,255,0.95), 0 2px 6px rgba(255,255,255,0.9); font-weight: 800;">中文</span>
-                            </button>
-                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="en">
-                                <span class="text-base">🇺🇸</span>
-                                <span class="text-sm font-bold text-gray-900" style="color: #0f172a !important; text-shadow: 0 1px 3px rgba(255,255,255,0.95), 0 2px 6px rgba(255,255,255,0.9); font-weight: 800;">English</span>
-                            </button>
-                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="es">
-                                <span class="text-base">🇪🇸</span>
-                                <span class="text-sm font-bold text-gray-900" style="color: #0f172a !important; text-shadow: 0 1px 3px rgba(255,255,255,0.95), 0 2px 6px rgba(255,255,255,0.9); font-weight: 800;">Español</span>
-                            </button>
-                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="fr">
-                                <span class="text-base">🇫🇷</span>
-                                <span class="text-sm font-bold text-gray-900" style="color: #0f172a !important; text-shadow: 0 1px 3px rgba(255,255,255,0.95), 0 2px 6px rgba(255,255,255,0.9); font-weight: 800;">Français</span>
-                            </button>
-                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="ko">
-                                <span class="text-base">🇰🇷</span>
-                                <span class="text-sm font-bold text-gray-900" style="color: #0f172a !important; text-shadow: 0 1px 3px rgba(255,255,255,0.95), 0 2px 6px rgba(255,255,255,0.9); font-weight: 800;">한국어</span>
-                            </button>
-                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3" data-lang="ja">
-                                <span class="text-base">🇯🇵</span>
-                                <span class="text-sm font-bold text-gray-900" style="color: #0f172a !important; text-shadow: 0 1px 3px rgba(255,255,255,0.95), 0 2px 6px rgba(255,255,255,0.9); font-weight: 800;">日本語</span>
-                            </button>
-                        </div>
                     </div>
-                    <button id="settingsBtn" class="advanced-button p-2 sm:p-3 glass-morphism-dark rounded-xl transition-all">
-                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        </svg>
-                    </button>
                 </div>
+
+                <!-- Bottom Row: Dedicated Site Navigation Bar -->
+                <nav class="flex items-center space-x-1.5 sm:space-x-3 overflow-x-auto scrollbar-hide pt-2.5 border-t border-white/20">
+                    <a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/50 text-slate-900 font-extrabold text-xs sm:text-sm whitespace-nowrap shadow-sm" data-lang-key="nav_timer">計時器</a>
+                    <a href="guide.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_guide">使用指南</a>
+                    <a href="algorithms.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_algorithms">公式庫</a>
+                    <a href="stats.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_stats">統計分析</a>
+                    <a href="about.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_about">關於</a>
+                </nav>
             </div>
         </div>
     </header>
@@ -2610,31 +2641,10 @@
                     document.getElementById('settingsModal').classList.add('flex');
                 });
                 
+                // Settings Modal Close
                 document.getElementById('closeSettingsBtn').addEventListener('click', () => {
                     document.getElementById('settingsModal').classList.add('hidden');
                     document.getElementById('settingsModal').classList.remove('flex');
-                });
-                
-                // Language dropdown toggle
-                document.getElementById('languageBtn').addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const dropdown = document.getElementById('languageDropdown');
-                    dropdown.classList.toggle('hidden');
-                });
-                
-                // Language selection
-                document.addEventListener('click', (e) => {
-                    if (e.target.closest('.lang-option')) {
-                        const langOption = e.target.closest('.lang-option');
-                        const lang = langOption.dataset.lang;
-                        this.changeLanguage(lang);
-                        
-                        // Close dropdown
-                        document.getElementById('languageDropdown').classList.add('hidden');
-                    } else if (!e.target.closest('#languageBtn')) {
-                        // Close dropdown when clicking outside
-                        document.getElementById('languageDropdown').classList.add('hidden');
-                    }
                 });
                 
                 // Theme selection
@@ -4757,7 +4767,38 @@
                     <span data-lang-key="confirm">重置</span>
                 </button>
             </div>
-        </div>
     </div>
+
+    <!-- SEO Content Section for Google Search Console & Search Indexing -->
+    <section class="max-w-7xl mx-auto px-4 py-8 mt-8 glass-morphism rounded-3xl border border-white/70 shadow-2xl">
+        <article class="prose max-w-none text-slate-800 space-y-4">
+            <h2 class="text-2xl font-black text-slate-900 border-b border-slate-900/10 pb-2" data-lang-key="seo_section_title">ZTimer - 專業網頁版魔術方塊速解計時系統</h2>
+            <p class="font-semibold text-slate-700 text-sm leading-relaxed" data-lang-key="seo_section_desc">
+                ZTimer 是專為魔術方塊玩家（Speedcubers）打造的免費線上網頁計時器。支援 3x3x3、2x2x2、4x4x4、5x5x5、6x6x6、7x7x7、Megaminx、Pyraminx、Skewb、Square-1 等所有世界魔術方塊協會（WCA）官方比賽項目。內建官方隨機狀態打亂生成器（Random-State Scrambles）、15 秒 WCA 觀察時間倒數、自動統計（Ao5、Ao12、Ao50、Ao100）、歷史紀錄管理與可視化成績趨勢圖表。
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-bold pt-2">
+                <a href="guide.html" class="p-3 bg-white/80 rounded-xl hover:bg-white transition text-center shadow-sm" data-lang-key="seo_link_guide">📖 完整使用指南與 WCA 規則</a>
+                <a href="algorithms.html" class="p-3 bg-white/80 rounded-xl hover:bg-white transition text-center shadow-sm" data-lang-key="seo_link_algo">🧩 CFOP (F2L/OLL/PLL) 公式庫</a>
+                <a href="stats.html" class="p-3 bg-white/80 rounded-xl hover:bg-white transition text-center shadow-sm" data-lang-key="seo_link_stats">📊 Ao5 / Ao12 統計演算法說明</a>
+                <a href="about.html" class="p-3 bg-white/80 rounded-xl hover:bg-white transition text-center shadow-sm" data-lang-key="seo_link_about">💡 關於 ZTimer 與開源授權</a>
+            </div>
+        </article>
+    </section>
+
+    <!-- Global Footer -->
+    <footer class="glass-morphism border-t border-white/40 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-4">
+            <div class="flex justify-center space-x-6 text-sm font-bold text-slate-900 flex-wrap gap-y-2">
+                <a href="index.html" class="hover:underline" data-lang-key="nav_timer">主計時器</a>
+                <a href="guide.html" class="hover:underline" data-lang-key="nav_guide">使用指南</a>
+                <a href="algorithms.html" class="hover:underline" data-lang-key="nav_algorithms">公式庫</a>
+                <a href="stats.html" class="hover:underline" data-lang-key="nav_stats">統計分析</a>
+                <a href="about.html" class="hover:underline" data-lang-key="nav_about">關於 ZTimer</a>
+                <a href="privacy.html" class="hover:underline" data-lang-key="nav_privacy">隱私權政策</a>
+                <a href="terms.html" class="hover:underline" data-lang-key="nav_terms">服務條款</a>
+            </div>
+            <p class="text-xs text-slate-700 font-semibold" data-lang-key="footer_copyright">© 2026 ZTimer Contributors. Open Source under GNU AGPLv3. World Cube Association (WCA) compliant standards.</p>
+        </div>
+    </footer>
 </body>
 </html>

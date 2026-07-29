@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="V.png">
+    <link rel="apple-touch-icon" href="V.png">
+    <title data-lang-key="algo_header_subtitle">魔術方塊公式庫 - CFOP F2L OLL PLL 解法 - ZTimer</title>
+    <meta name="description" content="ZTimer 專業魔術方塊公式庫。提供 3x3 CFOP (F2L, OLL, PLL) 常用公式、WCA 標準轉動代號說明 (U, R, F, D, L, B) 與快速記憶技巧。">
+    <meta name="keywords" content="魔術方塊公式, CFOP公式, OLL公式, PLL公式, F2L公式, 轉動代號, Rubik's cube algorithms">
+    <meta name="author" content="ZTimer Contributors">
+    <link rel="canonical" href="https://ztimer.zcompany.us/algorithms.html">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ztimer.zcompany.us/algorithms.html">
+    <meta property="og:title" content="魔術方塊公式庫 - CFOP F2L OLL PLL 解法 - ZTimer">
+    <meta property="og:description" content="完整的 3x3 魔術方塊 CFOP 速解公式表，含轉動代號對照與技巧指引。">
+    <meta property="og:image" content="https://ztimer.zcompany.us/V.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="i18n.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;800;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 15%, #fad0c4 30%, #ffd1ff 45%, #ffb7d5 60%, #c2e9fb 75%, #a8edea 90%, #ff9a9e 100%);
+            background-size: 400% 400%;
+            animation: ultraBreathingGradient 80s ease-in-out infinite;
+            min-height: 100vh;
+        }
+        @keyframes ultraBreathingGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(30px) saturate(200%);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        .glass-morphism-dark {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+        .algo-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+    <!-- Header -->
+    <header class="glass-morphism shadow-2xl relative z-50 sticky top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+            <div class="flex flex-col gap-3">
+                <!-- Top Row: Logo & Language Selector -->
+                <div class="flex items-center justify-between gap-4">
+                    <a href="index.html" class="flex items-center space-x-3 shrink-0">
+                        <img src="V.png" alt="ZTimer Logo" class="w-8 h-8 sm:w-10 sm:h-10">
+                        <div>
+                            <h1 class="text-xl sm:text-2xl font-black text-slate-900" data-lang-key="app_title">ZTimer</h1>
+                            <p class="text-xs font-bold text-slate-700 hidden sm:block" data-lang-key="algo_header_subtitle">魔術方塊公式庫</p>
+                        </div>
+                    </a>
+                    <div class="relative shrink-0">
+                        <button id="languageBtn" class="advanced-button p-2 sm:p-3 glass-morphism-dark rounded-xl transition-all flex items-center space-x-2">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+                            </svg>
+                            <span id="currentLangFlag" class="text-sm sm:text-base">🇹🇼</span>
+                            <svg class="w-3 h-3 sm:w-4 sm:h-4 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div id="languageDropdown" class="absolute right-0 top-full mt-2 w-48 glass-morphism-dark rounded-xl shadow-2xl border border-white/20 overflow-hidden z-[99999] hidden">
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="zh">
+                                <span class="text-base">🇹🇼</span>
+                                <span class="text-sm font-bold text-slate-900">中文</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="en">
+                                <span class="text-base">🇺🇸</span>
+                                <span class="text-sm font-bold text-slate-900">English</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="es">
+                                <span class="text-base">🇪🇸</span>
+                                <span class="text-sm font-bold text-slate-900">Español</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="fr">
+                                <span class="text-base">🇫🇷</span>
+                                <span class="text-sm font-bold text-slate-900">Français</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3 border-b border-white/10" data-lang="ko">
+                                <span class="text-base">🇰🇷</span>
+                                <span class="text-sm font-bold text-slate-900">한국어</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-4 py-3 hover:bg-white/20 transition-all flex items-center space-x-3" data-lang="ja">
+                                <span class="text-base">🇯🇵</span>
+                                <span class="text-sm font-bold text-slate-900">日本語</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Navigation Pills -->
+                <nav class="flex items-center space-x-1.5 sm:space-x-3 overflow-x-auto scrollbar-hide pt-2.5 border-t border-white/20">
+                    <a href="index.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_timer">計時器</a>
+                    <a href="guide.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_guide">使用指南</a>
+                    <a href="algorithms.html" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-extrabold text-xs sm:text-sm whitespace-nowrap shadow-md" data-lang-key="nav_algorithms">公式庫</a>
+                    <a href="stats.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_stats">統計分析</a>
+                    <a href="about.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_about">關於</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 py-8 flex-1 space-y-8">
+        <!-- Move Notation -->
+        <section class="glass-morphism rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/80">
+            <h2 class="text-3xl font-black text-slate-900 mb-4 border-b-2 border-slate-900/10 pb-3" data-lang-key="notation_title">📖 WCA 標準轉動代號（Singmaster Notation）</h2>
+            <p class="text-slate-800 text-base leading-relaxed mb-6 font-semibold" data-lang-key="notation_desc">
+                在閱讀公式與打亂前，請熟記 WCA 官方採用的六面轉動代號。大寫字母代表順時針旋轉 90 度，附帶撇號 ' 代表逆時針旋轉 90 度，附帶 2 代表旋轉 180 度：
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <div class="bg-white/90 p-4 rounded-2xl border border-slate-200">
+                    <span class="text-2xl font-black text-blue-600 algo-code">U / U' / U2</span>
+                    <p class="text-slate-700 text-sm font-bold mt-1">Up (頂層)</p>
+                </div>
+                <div class="bg-white/90 p-4 rounded-2xl border border-slate-200">
+                    <span class="text-2xl font-black text-emerald-600 algo-code">R / R' / R2</span>
+                    <p class="text-slate-700 text-sm font-bold mt-1">Right (右層)</p>
+                </div>
+                <div class="bg-white/90 p-4 rounded-2xl border border-slate-200">
+                    <span class="text-2xl font-black text-red-600 algo-code">F / F' / F2</span>
+                    <p class="text-slate-700 text-sm font-bold mt-1">Front (前層)</p>
+                </div>
+                <div class="bg-white/90 p-4 rounded-2xl border border-slate-200">
+                    <span class="text-2xl font-black text-purple-600 algo-code">D / D' / D2</span>
+                    <p class="text-slate-700 text-sm font-bold mt-1">Down (底層)</p>
+                </div>
+                <div class="bg-white/90 p-4 rounded-2xl border border-slate-200">
+                    <span class="text-2xl font-black text-orange-600 algo-code">L / L' / L2</span>
+                    <p class="text-slate-700 text-sm font-bold mt-1">Left (左層)</p>
+                </div>
+                <div class="bg-white/90 p-4 rounded-2xl border border-slate-200">
+                    <span class="text-2xl font-black text-slate-800 algo-code">B / B' / B2</span>
+                    <p class="text-slate-700 text-sm font-bold mt-1">Back (後層)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CFOP Overview -->
+        <section class="glass-morphism rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/80">
+            <h2 class="text-3xl font-black text-slate-900 mb-4 border-b-2 border-slate-900/10 pb-3" data-lang-key="cfop_overview_title">⚡ CFOP 4 步速解法總覽</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white/90 p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <h3 class="text-lg font-black text-slate-900 mb-1" data-lang-key="cfop_step1_title">1. Cross (底十字)</h3>
+                    <p class="text-slate-700 text-xs font-semibold" data-lang-key="cfop_step1_desc">解出底部 4 個稜塊，建立基礎結構 (平均 7 步)。</p>
+                </div>
+                <div class="bg-white/90 p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <h3 class="text-lg font-black text-slate-900 mb-1" data-lang-key="cfop_step2_title">2. F2L (前兩層)</h3>
+                    <p class="text-slate-700 text-xs font-semibold" data-lang-key="cfop_step2_desc">同時解出 4 個角塊與邊塊配對，完成前兩層 (41 個情況)。</p>
+                </div>
+                <div class="bg-white/90 p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <h3 class="text-lg font-black text-slate-900 mb-1" data-lang-key="cfop_step3_title">3. OLL (頂面翻色)</h3>
+                    <p class="text-slate-700 text-xs font-semibold" data-lang-key="cfop_step3_desc">將頂面顏色全部調整一致 (57 個公式/初階 7 個公式)。</p>
+                </div>
+                <div class="bg-white/90 p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <h3 class="text-lg font-black text-slate-900 mb-1" data-lang-key="cfop_step4_title">4. PLL (頂層換位)</h3>
+                    <p class="text-slate-700 text-xs font-semibold" data-lang-key="cfop_step4_desc">還原頂層所有邊塊與角塊位置 (21 個公式)。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Common PLL Algorithms -->
+        <section class="glass-morphism rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/80">
+            <h2 class="text-3xl font-black text-slate-900 mb-4 border-b-2 border-slate-900/10 pb-3" data-lang-key="pll_title">🔥 常用 Essential PLL 公式精選</h2>
+            <div class="space-y-4">
+                <div class="bg-white/90 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+                    <div>
+                        <span class="inline-block px-3 py-1 bg-blue-600 text-white rounded-lg text-xs font-black mr-2">T Perm</span>
+                        <span class="font-extrabold text-slate-900" data-lang-key="pll_t_desc">角塊與邊塊對換 (T 字換位)</span>
+                    </div>
+                    <code class="algo-code text-slate-900 font-bold bg-slate-100 px-3 py-2 rounded-xl text-sm border border-slate-300">R U R' U' R' F R2 U' R' U' R U R' F'</code>
+                </div>
+
+                <div class="bg-white/90 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+                    <div>
+                        <span class="inline-block px-3 py-1 bg-emerald-600 text-white rounded-lg text-xs font-black mr-2">Jb Perm</span>
+                        <span class="font-extrabold text-slate-900" data-lang-key="pll_jb_desc">相鄰角塊換位 (J 字換位)</span>
+                    </div>
+                    <code class="algo-code text-slate-900 font-bold bg-slate-100 px-3 py-2 rounded-xl text-sm border border-slate-300">R U R' F' R U R' U' R' F R2 U' R'</code>
+                </div>
+
+                <div class="bg-white/90 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+                    <div>
+                        <span class="inline-block px-3 py-1 bg-purple-600 text-white rounded-lg text-xs font-black mr-2">Ua Perm</span>
+                        <span class="font-extrabold text-slate-900" data-lang-key="pll_ua_desc">三邊塊逆時針換位</span>
+                    </div>
+                    <code class="algo-code text-slate-900 font-bold bg-slate-100 px-3 py-2 rounded-xl text-sm border border-slate-300">R U' R U R U R U' R' U' R2</code>
+                </div>
+
+                <div class="bg-white/90 p-5 rounded-2xl border border-slate-200 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+                    <div>
+                        <span class="inline-block px-3 py-1 bg-amber-600 text-white rounded-lg text-xs font-black mr-2">H Perm</span>
+                        <span class="font-extrabold text-slate-900" data-lang-key="pll_h_desc">四邊塊對角互換</span>
+                    </div>
+                    <code class="algo-code text-slate-900 font-bold bg-slate-100 px-3 py-2 rounded-xl text-sm border border-slate-300">M2 U M2 U2 M2 U M2</code>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-morphism border-t border-white/40 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-4">
+            <div class="flex justify-center space-x-6 text-sm font-bold text-slate-900 flex-wrap gap-y-2">
+                <a href="index.html" class="hover:underline" data-lang-key="nav_timer">主計時器</a>
+                <a href="guide.html" class="hover:underline" data-lang-key="nav_guide">使用指南</a>
+                <a href="algorithms.html" class="hover:underline" data-lang-key="nav_algorithms">公式庫</a>
+                <a href="stats.html" class="hover:underline" data-lang-key="nav_stats">統計分析</a>
+                <a href="about.html" class="hover:underline" data-lang-key="nav_about">關於 ZTimer</a>
+                <a href="privacy.html" class="hover:underline" data-lang-key="nav_privacy">隱私權政策</a>
+                <a href="terms.html" class="hover:underline" data-lang-key="nav_terms">服務條款</a>
+            </div>
+            <p class="text-xs text-slate-700 font-semibold" data-lang-key="footer_copyright">© 2026 ZTimer Contributors. Open Source under GNU AGPLv3. World Cube Association (WCA) compliant standards.</p>
+        </div>
+    </footer>
+</body>
+</html>
