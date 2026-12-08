@@ -768,7 +768,9 @@ class ZTimerI18nEngine {
         document.querySelectorAll('[data-lang-key]').forEach(el => {
             const key = el.getAttribute('data-lang-key');
             if (dict[key] !== undefined) {
-                if (el.tagName === 'OPTION') {
+                if (el.tagName === 'TITLE') {
+                    el.textContent = `${dict[key]} - ZTimer`;
+                } else if (el.tagName === 'OPTION') {
                     el.textContent = dict[key];
                 } else if (el.tagName === 'OPTGROUP') {
                     el.label = dict[key];

@@ -1016,7 +1016,7 @@
             <div class="flex flex-col gap-3">
                 <!-- Top Row: Logo & Controls -->
                 <div class="flex items-center justify-between gap-4">
-                    <a href="index.html" class="flex items-center space-x-2 sm:space-x-4 shrink-0">
+                    <a href="/" class="flex items-center space-x-2 sm:space-x-4 shrink-0">
                         <div class="w-8 h-8 sm:w-10 sm:h-10 relative">
                             <div class="rubiks-cube">
                                 <div class="cube">
@@ -1146,11 +1146,11 @@
 
                 <!-- Bottom Row: Dedicated Site Navigation Bar -->
                 <nav class="flex items-center space-x-1.5 sm:space-x-3 overflow-x-auto scrollbar-hide pt-2.5 border-t border-white/20">
-                    <a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/50 text-slate-900 font-extrabold text-xs sm:text-sm whitespace-nowrap shadow-sm" data-lang-key="nav_timer">計時器</a>
-                    <a href="guide.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_guide">使用指南</a>
-                    <a href="algorithms.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_algorithms">公式庫</a>
-                    <a href="stats.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_stats">統計分析</a>
-                    <a href="about.html" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_about">關於</a>
+                    <a href="/" class="px-3 py-1.5 rounded-xl bg-white/50 text-slate-900 font-extrabold text-xs sm:text-sm whitespace-nowrap shadow-sm" data-lang-key="nav_timer">計時器</a>
+                    <a href="/guide" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_guide">使用指南</a>
+                    <a href="/algorithms" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_algorithms">公式庫</a>
+                    <a href="/stats" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_stats">統計分析</a>
+                    <a href="/about" class="px-3 py-1.5 rounded-xl hover:bg-white/30 text-slate-900 font-bold text-xs sm:text-sm whitespace-nowrap transition" data-lang-key="nav_about">關於</a>
                 </nav>
             </div>
         </div>
@@ -4768,6 +4768,7 @@
                     <span data-lang-key="confirm">重置</span>
                 </button>
             </div>
+        </div>
     </div>
 
     <!-- SEO Content Section for Google Search Console & Search Indexing -->
@@ -4778,10 +4779,10 @@
                 ZTimer 是專為魔術方塊玩家（Speedcubers）打造的免費線上網頁計時器。支援 3x3x3、2x2x2、4x4x4、5x5x5、6x6x6、7x7x7、Megaminx、Pyraminx、Skewb、Square-1 等所有世界魔術方塊協會（WCA）官方比賽項目。內建官方隨機狀態打亂生成器（Random-State Scrambles）、15 秒 WCA 觀察時間倒數、自動統計（Ao5、Ao12、Ao50、Ao100）、歷史紀錄管理與可視化成績趨勢圖表。
             </p>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-bold pt-2">
-                <a href="guide.html" class="p-3 bg-white/80 rounded-xl hover:bg-white transition text-center shadow-sm" data-lang-key="seo_link_guide">📖 完整使用指南與 WCA 規則</a>
-                <a href="algorithms.html" class="p-3 bg-white/80 rounded-xl hover:bg-white transition text-center shadow-sm" data-lang-key="seo_link_algo">🧩 CFOP (F2L/OLL/PLL) 公式庫</a>
-                <a href="stats.html" class="p-3 bg-white/80 rounded-xl hover:bg-white transition text-center shadow-sm" data-lang-key="seo_link_stats">📊 Ao5 / Ao12 統計演算法說明</a>
-                <a href="about.html" class="p-3 bg-white/80 rounded-xl hover:bg-white transition text-center shadow-sm" data-lang-key="seo_link_about">💡 關於 ZTimer 與開源授權</a>
+                <a href="/guide" class="p-3 bg-white/80 rounded-xl hover:bg-white transition text-center shadow-sm" data-lang-key="seo_link_guide">📖 完整使用指南與 WCA 規則</a>
+                <a href="/algorithms" class="p-3 bg-white/80 rounded-xl hover:bg-white transition text-center shadow-sm" data-lang-key="seo_link_algo">🧩 CFOP (F2L/OLL/PLL) 公式庫</a>
+                <a href="/stats" class="p-3 bg-white/80 rounded-xl hover:bg-white transition text-center shadow-sm" data-lang-key="seo_link_stats">📊 Ao5 / Ao12 統計演算法說明</a>
+                <a href="/about" class="p-3 bg-white/80 rounded-xl hover:bg-white transition text-center shadow-sm" data-lang-key="seo_link_about">💡 關於 ZTimer 與開源授權</a>
             </div>
         </article>
     </section>
@@ -4790,13 +4791,13 @@
     <footer class="glass-morphism border-t border-white/40 mt-12 py-8">
         <div class="max-w-7xl mx-auto px-4 text-center space-y-4">
             <div class="flex justify-center space-x-6 text-sm font-bold text-slate-900 flex-wrap gap-y-2">
-                <a href="index.html" class="hover:underline" data-lang-key="nav_timer">主計時器</a>
-                <a href="guide.html" class="hover:underline" data-lang-key="nav_guide">使用指南</a>
-                <a href="algorithms.html" class="hover:underline" data-lang-key="nav_algorithms">公式庫</a>
-                <a href="stats.html" class="hover:underline" data-lang-key="nav_stats">統計分析</a>
-                <a href="about.html" class="hover:underline" data-lang-key="nav_about">關於 ZTimer</a>
-                <a href="privacy.html" class="hover:underline" data-lang-key="nav_privacy">隱私權政策</a>
-                <a href="terms.html" class="hover:underline" data-lang-key="nav_terms">服務條款</a>
+                <a href="/" class="hover:underline" data-lang-key="nav_timer">主計時器</a>
+                <a href="/guide" class="hover:underline" data-lang-key="nav_guide">使用指南</a>
+                <a href="/algorithms" class="hover:underline" data-lang-key="nav_algorithms">公式庫</a>
+                <a href="/stats" class="hover:underline" data-lang-key="nav_stats">統計分析</a>
+                <a href="/about" class="hover:underline" data-lang-key="nav_about">關於 ZTimer</a>
+                <a href="/privacy" class="hover:underline" data-lang-key="nav_privacy">隱私權政策</a>
+                <a href="/terms" class="hover:underline" data-lang-key="nav_terms">服務條款</a>
             </div>
             <p class="text-xs text-slate-700 font-semibold" data-lang-key="footer_copyright">© 2026 ZTimer Contributors. Open Source under GNU AGPLv3. World Cube Association (WCA) compliant standards.</p>
         </div>
